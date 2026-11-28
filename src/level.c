@@ -3,20 +3,64 @@
 #include <raylib.h>
 #include <stdio.h>
 
+#define STB_PERLIN_IMPLEMENTION
+#include "../include/stb_perlin.h"
+
+#define WORLD_WIDTH 4200
+#define WORLD_HEIGHT 1200
+
+
 IVec2 checkIndex[10];
 SB_IntArray solidBlockList;
 
+int groundHeights[WORLD_WIDTH] = {0};
+
+
+float NoiseRange(float x, float freq, int seed, float lo, float hi){
+  
+  float n = stb_perlin_noise3_seed(x * freq, 0.5f, 0.5f, 0, 0, 0, seed);
+  
+  n *= 1.5f;
+  float t = (n + 1.0f) * 0.5f;
+  if((t < 0.0f)) t = 0.0f;
+  if(t > 1.0f) t = 1.0f;
+
+  return lo + t * (hi - lo);
+}
+
 void setGroundLevel(SB_Level *level){
   for(int x = 0; x < level->layer[0].cols; x++){
-    int yValue = GetRandomValue(30, 32);
-
+    
+    int yValue = NoiseRange((float)x, 0.05f, 12345, 10, 50);
+    groundHeights[x] = yValue;
     level->layer->data[yValue][x] = BLOCK_GRASS;
+  }
+}
+
+void fillInWorld(SB_Level *level){
+  
+  for(int x = 0; x < level->layer[0].cols; x++){
+    
+    for(int y = groundHeights[x] + 1; y < WORLD_HEIGHT; y++){
+      int ran = GetRandomValue(1, 8);
+      int tile = BLOCK_DIRT;
+ 
+      if(y < 600 && ran == 8){
+        tile = BLOCK_STONE;
+      }
+      else if(y > 600 && ran != 8){
+        tile = BLOCK_STONE;
+      }
+
+      level->layer[0].data[y][x] = tile;
+    }
   }
 }
 
 void generateWorld(SB_Level *level){
   
   setGroundLevel(level);
+  fillInWorld(level);
   
 }
 
