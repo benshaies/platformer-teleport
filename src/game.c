@@ -90,6 +90,14 @@ void gameUpdate() {
 
 }
 
+void drawCollisionRecs(){
+  for(int i = 0; i < COL_REC_NUM; i++){
+    if(col.active[i]){
+      DrawRectangleRec(col.rec[i], RED);
+    }
+  }
+}
+
 void gameDraw() {
 
   BeginTextureMode(target);
@@ -100,9 +108,9 @@ void gameDraw() {
       
       SB_Level_Draw_Visible(world, tileset, DRAW_TILE_SIZE, DRAW_TILE_SIZE, -1, visibleArea);
 
+      drawCollisionRecs();
 
       playerDraw();
-
 
     EndMode2D();
 

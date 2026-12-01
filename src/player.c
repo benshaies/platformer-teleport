@@ -54,8 +54,6 @@ void playerInput() {
     player.jumpPressed = true;
   }
 
-  printf("%f\n", player.rec.y);
-
 }
 
 void velocityUpdate() {
@@ -81,7 +79,7 @@ float moveX(Collision col) {
     Rectangle overlap = GetCollisionRec(newRec, col.rec[i]);
     
     // Checks to make sure it is a horizontal collision
-    if (CheckCollisionRecs(newRec, col.rec[i]) && (overlap.height > overlap.width)) {
+    if (CheckCollisionRecs(newRec, col.rec[i])) {
       if (player.vel.x > 0) {
         player.vel.x = 0;
         return col.rec[i].x - player.rec.width;
@@ -106,7 +104,7 @@ float moveY(Collision col) {
 
     Rectangle overlap = GetCollisionRec(newRec, col.rec[i]);
 
-    if (CheckCollisionRecs(newRec, col.rec[i]) && (overlap.width > overlap.height)) {
+    if (CheckCollisionRecs(newRec, col.rec[i])) {
       if (player.vel.y > 0) {
         player.vel.y = 0;
         player.grounded = true;
@@ -126,9 +124,11 @@ float moveY(Collision col) {
 void playerMovement(Collision col) {
   player.grounded = false;
 
-  player.rec.x = moveX(col);
 
   player.rec.y = moveY(col);
+  player.rec.x = moveX(col);
+
+
 }
 
 void playerUpdate(Collision col) {

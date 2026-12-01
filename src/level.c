@@ -31,7 +31,7 @@ float NoiseRange(float x, float freq, int seed, float lo, float hi){
 void setGroundLevel(SB_Level *level){
   for(int x = 0; x < level->layer[0].cols; x++){
     
-    int yValue = NoiseRange((float)x, 0.05f, 12345, 10, 50);
+    int yValue = NoiseRange((float)x, 0.05f, 1234, 10, 50);
     groundHeights[x] = yValue;
     level->layer->data[yValue][x] = BLOCK_GRASS;
   }
