@@ -18,6 +18,7 @@ typedef struct {
   float jumpStrenght;
 
   // Interaction
+  Rectangle tileHoverRec;
 } Player;
 
 extern Player player;
@@ -25,7 +26,7 @@ extern Player player;
 
 void playerInit();
 
-void playerUpdate(Collision col);
+void playerUpdate(Collision col, Vector2 mousePos);
 
 void playerDraw();
 

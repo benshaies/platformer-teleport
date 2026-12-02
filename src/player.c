@@ -127,15 +127,24 @@ void playerMovement(Collision col) {
 
   player.rec.y = moveY(col);
   player.rec.x = moveX(col);
+}
 
+void playerInteraction(Vector2 mousePos){
+  
+  
+  
 
 }
 
-void playerUpdate(Collision col) {
+void playerUpdate(Collision col, Vector2 mousePos) {
   dt = GetFrameTime();
   playerInput();    // Gets player input
   velocityUpdate(); // Uses player input to updatye velocity
   playerMovement(col); // Uses velocity and collision recs to move and resolve collisions
+
+  playerInteraction(mousePos);
 }
 
-void playerDraw() { DrawRectangleRec(player.rec, BLACK); }
+void playerDraw() { 
+  DrawRectangleRec(player.rec, BLACK); 
+}

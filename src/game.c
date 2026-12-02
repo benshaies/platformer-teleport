@@ -64,7 +64,7 @@ void gameInit() {
 void gameUpdate() { 
   mousePos = SB_GameResolution_GetMouse((Vector2){SCREEN_WIDTH, SCREEN_HEIGHT});
   col = GetNearbyCollisionRecs(world, player.rec);
-  playerUpdate(col); 
+  playerUpdate(col, mousePos); 
 
   
   // Updating camera and the visibleArea

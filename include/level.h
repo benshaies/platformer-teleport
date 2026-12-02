@@ -43,7 +43,6 @@ void levelInit();
 
 void levelUpdate();
 
-
 Collision GetNearbyCollisionRecs(SB_Level level, Rectangle playerRec);
 
 bool destroyTile(SB_Level *level, IVec2 index);
