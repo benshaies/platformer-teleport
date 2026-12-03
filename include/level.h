@@ -2,6 +2,7 @@
 #define LEVEL_H
 #include <raylib.h>
 #include "../sblib/include/sblib.h"
+#include "game.h"
 
 //MACROS
 #define COL_REC_NUM 24
@@ -13,10 +14,6 @@ typedef struct{
   bool active[COL_REC_NUM];
 }Collision;
 
-typedef struct{
-  int x;
-  int y;
-}IVec2;
 
 typedef enum{
  BLOCK_AIR = -1,
@@ -38,6 +35,8 @@ static BlockDef blockDefs[BLOCK_COUNT] = {
 };
 
 void generateWorld(SB_Level *level);
+
+bool isSolidBlock(int value);
 
 void levelInit();
 

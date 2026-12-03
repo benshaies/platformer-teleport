@@ -15,6 +15,9 @@ void playerInit() {
 
   player.speed = 250;
   player.jumpStrenght = -400;
+
+  player.tileHoverRec = (Rectangle){0};
+  player.mouseIndex = (IVec2){0,0};
 }
 
 float MoveToward(float current, float target, float maxDelta) {
@@ -129,22 +132,43 @@ void playerMovement(Collision col) {
   player.rec.x = moveX(col);
 }
 
-void playerInteraction(Vector2 mousePos){
+void playerInteraction(Vector2 worldMouse, SB_Level *world){
+  
+  player.mouseIndex.x = worldMouse.x / DRAW_TILE_SIZE;
+  player.mouseIndex.y = worldMouse.y / DRAW_TILE_SIZE;
+
+  
+  if(player.mouseIndex.x >= 0 && player.mouseIndex.y >= 0){
+    if(isSolidBlock(world->layer[0].data[player.mouseIndex.y][player.mouseIndex.x])){
+      player.tileHoverRec = (Rectangle){player.mouseIndex.x * DRAW_TILE_SIZE, player.mouseIndex.y * DRAW_TILE_SIZE, DRAW_TILE_SIZE, DRAW_TILE_SIZE};
+    }
+    else{
+      player.tileHoverRec = (Rectangle){0};
+    }
+  }
+
+  printf("%d\n", player.mouseIndex.x);
+
+
   
   
   
 
 }
 
-void playerUpdate(Collision col, Vector2 mousePos) {
+void playerUpdate(Collision col, Vector2 worldMouse, SB_Level *world) {
   dt = GetFrameTime();
   playerInput();    // Gets player input
   velocityUpdate(); // Uses player input to updatye velocity
   playerMovement(col); // Uses velocity and collision recs to move and resolve collisions
 
-  playerInteraction(mousePos);
+  playerInteraction(worldMouse, world);
 }
 
 void playerDraw() { 
   DrawRectangleRec(player.rec, BLACK); 
+
+  if(player.tileHoverRec.width > 0){
+    DrawRectangleRec(player.tileHoverRec, Fade(GOLD, 0.5));
+  }
 }

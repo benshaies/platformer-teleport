@@ -21,6 +21,7 @@ SB_Level world;
 SB_Tileset tileset;
 
 Vector2 mousePos;
+Vector2 worldMouse;
 IVec2 playerClickIndex = {0,0};
 
 Camera2D cam;
@@ -63,10 +64,10 @@ void gameInit() {
 
 void gameUpdate() { 
   mousePos = SB_GameResolution_GetMouse((Vector2){SCREEN_WIDTH, SCREEN_HEIGHT});
+  worldMouse = GetScreenToWorld2D(mousePos, cam);
   col = GetNearbyCollisionRecs(world, player.rec);
-  playerUpdate(col, mousePos); 
+  playerUpdate(col,worldMouse, &world); 
 
-  
   // Updating camera and the visibleArea
   cam.target = (Vector2){player.rec.x, player.rec.y};
   if(IsKeyPressed(KEY_DOWN) && cam.zoom > 0.15){
@@ -77,7 +78,6 @@ void gameUpdate() {
   }
 
 
-  mousePos = GetScreenToWorld2D(mousePos, cam);
   Vector2 cameraStart = GetScreenToWorld2D((Vector2){0,0}, cam);
   visibleArea = (Rectangle){
     cameraStart.x - 500,
@@ -108,7 +108,7 @@ void gameDraw() {
       
       SB_Level_Draw_Visible(world, tileset, DRAW_TILE_SIZE, DRAW_TILE_SIZE, -1, visibleArea);
 
-      drawCollisionRecs();
+      //drawCollisionRecs();
 
       playerDraw();
 

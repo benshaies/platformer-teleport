@@ -1,5 +1,6 @@
 #ifndef PLAYER_H
 #define PLAYER_H
+#include "game.h"
 #include "level.h"
 
 #define GRAVITY 500
@@ -19,6 +20,7 @@ typedef struct {
 
   // Interaction
   Rectangle tileHoverRec;
+  IVec2 mouseIndex;
 } Player;
 
 extern Player player;
@@ -26,7 +28,7 @@ extern Player player;
 
 void playerInit();
 
-void playerUpdate(Collision col, Vector2 mousePos);
+void playerUpdate(Collision col, Vector2 worldMouse, SB_Level *world);
 
 void playerDraw();
 
