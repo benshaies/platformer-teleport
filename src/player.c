@@ -137,9 +137,21 @@ void playerInteraction(Vector2 worldMouse, SB_Level *world){
   player.mouseIndex.x = worldMouse.x / DRAW_TILE_SIZE;
   player.mouseIndex.y = worldMouse.y / DRAW_TILE_SIZE;
 
+  IVec2 playerIndex; 
+  playerIndex.x = player.rec.x / DRAW_TILE_SIZE;
+  playerIndex.y = player.rec.y / DRAW_TILE_SIZE;
+
+  if(!(player.mouseIndex.x >= playerIndex.x - 3 && player.mouseIndex.x <= playerIndex.x + 3))  {
+    player.mouseIndex.x = -1;
+  }
+
+  if(!(player.mouseIndex.y >= playerIndex.y - 3 && player.mouseIndex.y <= playerIndex.y + 3)){
+    player.mouseIndex.y = -1;
+  }
+
   
-  if(player.mouseIndex.x >= 0 && player.mouseIndex.y >= 0){
-    if(isSolidBlock(world->layer[0].data[player.mouseIndex.y][player.mouseIndex.x])){
+  if((player.mouseIndex.x >= 0 && player.mouseIndex.y >= 0 )){
+    if(isSolidBlock(world->layer[0].data[player.mouseIndex.y][player.mouseIndex.x]) ){
       player.tileHoverRec = (Rectangle){player.mouseIndex.x * DRAW_TILE_SIZE, player.mouseIndex.y * DRAW_TILE_SIZE, DRAW_TILE_SIZE, DRAW_TILE_SIZE};
     }
     else{
