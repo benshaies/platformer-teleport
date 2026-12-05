@@ -21,6 +21,7 @@ typedef struct {
   // Interaction
   Rectangle tileHoverRec;
   IVec2 mouseIndex;
+  float miningDamage;
 } Player;
 
 extern Player player;

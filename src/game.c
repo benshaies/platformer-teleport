@@ -67,6 +67,7 @@ void gameUpdate() {
   worldMouse = GetScreenToWorld2D(mousePos, cam);
   col = GetNearbyCollisionRecs(world, player.rec);
   playerUpdate(col,worldMouse, &world); 
+  levelUpdate(&world, worldMouse);
 
   // Updating camera and the visibleArea
   cam.target = (Vector2){player.rec.x, player.rec.y};

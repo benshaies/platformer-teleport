@@ -6,6 +6,7 @@
 Player player;
 float dt;
 
+float miningDamage = 0;
 
 void playerInit() {
   player.rec = (Rectangle){5000, 1, 45, 100};
@@ -20,6 +21,7 @@ void playerInit() {
 
   player.tileHoverRec = (Rectangle){0};
   player.mouseIndex = (IVec2){0,0};
+  player.miningDamage = 20.0f;
 }
 
 float MoveToward(float current, float target, float maxDelta) {
@@ -136,9 +138,11 @@ void playerMovement(Collision col) {
 
 void playerInteraction(Vector2 worldMouse, SB_Level *world){
   
+
   player.mouseIndex.x = worldMouse.x / DRAW_TILE_SIZE;
   player.mouseIndex.y = worldMouse.y / DRAW_TILE_SIZE;
-
+  
+  // Finding and creating hover tile for player
   IVec2 playerIndex; 
   playerIndex.x = player.rec.x / DRAW_TILE_SIZE;
   playerIndex.y = player.rec.y / DRAW_TILE_SIZE;
@@ -146,17 +150,17 @@ void playerInteraction(Vector2 worldMouse, SB_Level *world){
   int maxX = playerIndex.x + MINE_RADIUS;
   int minX = playerIndex.x - MINE_RADIUS;
 
-  int maxY = playerIndex.y + MINE_RADIUS; 
+  int maxY = playerIndex.y + MINE_RADIUS;
   int minY = playerIndex.y - MINE_RADIUS;
 
   if(player.mouseIndex.x < minX) player.mouseIndex.x = minX;
-  if(player.mouseIndex.x > minX) player.mouseIndex.x = maxX;
+  if(player.mouseIndex.x > maxX) player.mouseIndex.x = maxX;
 
   if(player.mouseIndex.y < minY) player.mouseIndex.y = minY;
-  if(player.mouseIndex.y > maxY) player.mouseIndex.y = maxY; 
+  if(player.mouseIndex.y > maxY) player.mouseIndex.y = maxY;
 
   if((player.mouseIndex.x >= 0 && player.mouseIndex.y >= 0 )){
-    if(isSolidBlock(world->layer[0].data[player.mouseIndex.y][player.mouseIndex.x]) ){
+    if(isSolidBlock(world->layer[0].data[player.mouseIndex.y][player.mouseIndex.x])){
       player.tileHoverRec = (Rectangle){player.mouseIndex.x * DRAW_TILE_SIZE, player.mouseIndex.y * DRAW_TILE_SIZE, DRAW_TILE_SIZE, DRAW_TILE_SIZE};
     }
     else{
@@ -164,7 +168,17 @@ void playerInteraction(Vector2 worldMouse, SB_Level *world){
     }
   }
 
-  printf("%d\n", player.mouseIndex.x);
+  // Damaging the world
+  if(IsMouseButtonDown(MOUSE_LEFT_BUTTON) && isSolidBlock(world->layer[0].data[player.mouseIndex.y][player.mouseIndex.x])){
+
+    miningDamage += player.miningDamage * GetFrameTime();
+
+    if(miningDamage >= 1){
+      world->layer[1].data[player.mouseIndex.y][player.mouseIndex.x] += miningDamage;
+      miningDamage = 0;
+    }
+
+  }
 
 }
 

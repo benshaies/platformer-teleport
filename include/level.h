@@ -29,9 +29,9 @@ typedef struct{
 }BlockDef;
 
 static BlockDef blockDefs[BLOCK_COUNT] = {
-  [BLOCK_DIRT] = {"dirt", true, 4},
-  [BLOCK_GRASS] = {"grass", true, 4},
-  [BLOCK_STONE] = {"stone", true, 10},
+  [BLOCK_DIRT] = {"dirt", true, 50},
+  [BLOCK_GRASS] = {"grass", true, 50},
+  [BLOCK_STONE] = {"stone", true, 150},
 };
 
 void generateWorld(SB_Level *level);
@@ -40,7 +40,7 @@ bool isSolidBlock(int value);
 
 void levelInit();
 
-void levelUpdate();
+void levelUpdate(SB_Level *world, Vector2 worldMouse);
 
 Collision GetNearbyCollisionRecs(SB_Level level, Rectangle playerRec);
 

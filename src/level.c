@@ -80,7 +80,22 @@ void levelInit() {
 
 }
 
-void levelUpdate() {}
+void levelUpdate(SB_Level *world, Vector2 worldMouse) {
+  
+  if(IsMouseButtonDown(MOUSE_LEFT_BUTTON)){
+    int x = worldMouse.x / DRAW_TILE_SIZE;
+    int y = worldMouse.y / DRAW_TILE_SIZE;
+    int tileValue = world->layer[0].data[y][x];
+
+    bool solid = isSolidBlock(tileValue);
+    
+    if(world->layer[1].data[y][x] >= blockDefs[tileValue].health && solid){
+      world->layer[0].data[y][x] = -1;
+    }
+    printf("%d\n",world->layer[1].data[y][x]);
+  }
+  
+}
 
 void levelDraw() {}
 
