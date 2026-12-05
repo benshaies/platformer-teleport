@@ -1,9 +1,11 @@
 #include "../include/player.h"
 #include <raylib.h>
 #include <stdio.h>
+#define MINE_RADIUS 5
 
 Player player;
 float dt;
+
 
 void playerInit() {
   player.rec = (Rectangle){5000, 1, 45, 100};
@@ -141,15 +143,18 @@ void playerInteraction(Vector2 worldMouse, SB_Level *world){
   playerIndex.x = player.rec.x / DRAW_TILE_SIZE;
   playerIndex.y = player.rec.y / DRAW_TILE_SIZE;
 
-  if(!(player.mouseIndex.x >= playerIndex.x - 3 && player.mouseIndex.x <= playerIndex.x + 3))  {
-    player.mouseIndex.x = -1;
-  }
+  int maxX = playerIndex.x + MINE_RADIUS;
+  int minX = playerIndex.x - MINE_RADIUS;
 
-  if(!(player.mouseIndex.y >= playerIndex.y - 3 && player.mouseIndex.y <= playerIndex.y + 3)){
-    player.mouseIndex.y = -1;
-  }
+  int maxY = playerIndex.y + MINE_RADIUS; 
+  int minY = playerIndex.y - MINE_RADIUS;
 
-  
+  if(player.mouseIndex.x < minX) player.mouseIndex.x = minX;
+  if(player.mouseIndex.x > minX) player.mouseIndex.x = maxX;
+
+  if(player.mouseIndex.y < minY) player.mouseIndex.y = minY;
+  if(player.mouseIndex.y > maxY) player.mouseIndex.y = maxY; 
+
   if((player.mouseIndex.x >= 0 && player.mouseIndex.y >= 0 )){
     if(isSolidBlock(world->layer[0].data[player.mouseIndex.y][player.mouseIndex.x]) ){
       player.tileHoverRec = (Rectangle){player.mouseIndex.x * DRAW_TILE_SIZE, player.mouseIndex.y * DRAW_TILE_SIZE, DRAW_TILE_SIZE, DRAW_TILE_SIZE};
@@ -160,11 +165,6 @@ void playerInteraction(Vector2 worldMouse, SB_Level *world){
   }
 
   printf("%d\n", player.mouseIndex.x);
-
-
-  
-  
-  
 
 }
 
