@@ -9,7 +9,7 @@ float dt;
 float miningDamage = 0;
 
 void playerInit() {
-  player.rec = (Rectangle){5000, 1, 45, 100};
+  player.rec = (Rectangle){250, 1, 45, 100};
   player.vel = (Vector2){0, 0};
   player.xInput = 0;
 
@@ -60,7 +60,6 @@ void playerInput() {
   if (IsKeyPressed(KEY_SPACE)) {
     player.jumpPressed = true;
   }
-
 }
 
 void velocityUpdate() {
@@ -160,7 +159,7 @@ void playerInteraction(Vector2 worldMouse, SB_Level *world){
   if(player.mouseIndex.y > maxY) player.mouseIndex.y = maxY;
 
   if((player.mouseIndex.x >= 0 && player.mouseIndex.y >= 0 )){
-    if(isSolidBlock(world->layer[0].data[player.mouseIndex.y][player.mouseIndex.x])){
+    if(isSolidBlock(world->layer[WRLD_LYR].data[player.mouseIndex.y][player.mouseIndex.x])){
       player.tileHoverRec = (Rectangle){player.mouseIndex.x * DRAW_TILE_SIZE, player.mouseIndex.y * DRAW_TILE_SIZE, DRAW_TILE_SIZE, DRAW_TILE_SIZE};
     }
     else{
@@ -169,12 +168,12 @@ void playerInteraction(Vector2 worldMouse, SB_Level *world){
   }
 
   // Damaging the world
-  if(IsMouseButtonDown(MOUSE_LEFT_BUTTON) && isSolidBlock(world->layer[0].data[player.mouseIndex.y][player.mouseIndex.x])){
+  if(IsMouseButtonDown(MOUSE_LEFT_BUTTON) && isSolidBlock(world->layer[WRLD_LYR].data[player.mouseIndex.y][player.mouseIndex.x])){
 
     miningDamage += player.miningDamage * GetFrameTime();
 
     if(miningDamage >= 1){
-      world->layer[1].data[player.mouseIndex.y][player.mouseIndex.x] += miningDamage;
+      world->layer[DMG_LYR].data[player.mouseIndex.y][player.mouseIndex.x] += miningDamage;
       miningDamage = 0;
     }
 
@@ -195,6 +194,6 @@ void playerDraw() {
   DrawRectangleRec(player.rec, BLACK); 
 
   if(player.tileHoverRec.width > 0){
-    DrawRectangleRec(player.tileHoverRec, Fade(GOLD, 0.5));
+    DrawRectangleLinesEx(player.tileHoverRec, 1.0, GOLD);
   }
 }

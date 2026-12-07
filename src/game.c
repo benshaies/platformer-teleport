@@ -27,16 +27,6 @@ IVec2 playerClickIndex = {0,0};
 Camera2D cam;
 Rectangle visibleArea;
 
-void checkPlayerMouseClick(){
-
-  if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
-    playerClickIndex.x = mousePos.x / DRAW_TILE_SIZE;
-    playerClickIndex.y = mousePos.y / DRAW_TILE_SIZE;
-
-    destroyTile(&world, playerClickIndex);
-  }
-
-}
 
 void gameInit() {
   InitWindow(1280, 720, "platformer");
@@ -87,7 +77,6 @@ void gameUpdate() {
     (SCREEN_HEIGHT + 1000) / cam.zoom,
   };
 
-  checkPlayerMouseClick();
 
 }
 
@@ -107,7 +96,7 @@ void gameDraw() {
 
       ClearBackground(SKYBLUE);
       
-      SB_Level_Draw_Visible(world, tileset, DRAW_TILE_SIZE, DRAW_TILE_SIZE, -1, visibleArea);
+      SB_Level_Draw_Visible(world, tileset, DRAW_TILE_SIZE, DRAW_TILE_SIZE, 0, visibleArea);
 
       //drawCollisionRecs();
 

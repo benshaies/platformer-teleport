@@ -8,6 +8,8 @@
 #define COL_REC_NUM 24
 #define DRAW_TILE_SIZE 50 
 #define BLOCK_COUNT 3
+#define DMG_LYR 1
+#define WRLD_LYR 0
 
 typedef struct{
   Rectangle rec[COL_REC_NUM];
