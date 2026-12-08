@@ -56,7 +56,7 @@ void gameUpdate() {
   mousePos = SB_GameResolution_GetMouse((Vector2){SCREEN_WIDTH, SCREEN_HEIGHT});
   worldMouse = GetScreenToWorld2D(mousePos, cam);
   col = GetNearbyCollisionRecs(world, player.rec);
-  playerUpdate(col,worldMouse, &world); 
+  playerUpdate(col,worldMouse, &world, mousePos); 
   levelUpdate(&world, worldMouse);
 
   // Updating camera and the visibleArea
@@ -103,6 +103,8 @@ void gameDraw() {
       playerDraw();
 
     EndMode2D();
+
+  playerInventoryDraw();
 
   DrawFPS(0, 0);
 

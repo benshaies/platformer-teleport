@@ -1,6 +1,8 @@
 #include "../include/player.h"
+
 #include <raylib.h>
 #include <stdio.h>
+
 #define MINE_RADIUS 5
 
 Player player;
@@ -9,7 +11,7 @@ float dt;
 float miningDamage = 0;
 
 void playerInit() {
-  player.rec = (Rectangle){250, 1, 45, 100};
+  player.rec = (Rectangle){2000, 500, 45, 100};
   player.vel = (Vector2){0, 0};
   player.xInput = 0;
 
@@ -22,6 +24,10 @@ void playerInit() {
   player.tileHoverRec = (Rectangle){0};
   player.mouseIndex = (IVec2){0,0};
   player.miningDamage = 20.0f;
+
+  player.inv = inventoryInit(8, 6);
+  player.sMousePos = (Vector2){0,0};
+  player.wMousePos = (Vector2){0,0};
 }
 
 float MoveToward(float current, float target, float maxDelta) {
@@ -135,11 +141,11 @@ void playerMovement(Collision col) {
   player.rec.x = moveX(col);
 }
 
-void playerInteraction(Vector2 worldMouse, SB_Level *world){
+void playerInteraction(SB_Level *world){
   
 
-  player.mouseIndex.x = worldMouse.x / DRAW_TILE_SIZE;
-  player.mouseIndex.y = worldMouse.y / DRAW_TILE_SIZE;
+  player.mouseIndex.x = player.wMousePos.x / DRAW_TILE_SIZE;
+  player.mouseIndex.y = player.wMousePos.y / DRAW_TILE_SIZE;
   
   // Finding and creating hover tile for player
   IVec2 playerIndex; 
@@ -181,13 +187,22 @@ void playerInteraction(Vector2 worldMouse, SB_Level *world){
 
 }
 
-void playerUpdate(Collision col, Vector2 worldMouse, SB_Level *world) {
+void playerUpdate(Collision col, Vector2 worldMouse, SB_Level *world, Vector2 screenMouse) {
   dt = GetFrameTime();
+  player.sMousePos = screenMouse;
+  player.wMousePos = worldMouse;
+
   playerInput();    // Gets player input
   velocityUpdate(); // Uses player input to updatye velocity
   playerMovement(col); // Uses velocity and collision recs to move and resolve collisions
 
-  playerInteraction(worldMouse, world);
+  playerInteraction(world);
+
+  if(IsKeyPressed(KEY_TAB)){
+    player.inv.display = !player.inv.display;
+  }
+
+  inventoryUpdate(&player.inv);
 }
 
 void playerDraw() { 
@@ -196,4 +211,9 @@ void playerDraw() {
   if(player.tileHoverRec.width > 0){
     DrawRectangleLinesEx(player.tileHoverRec, 1.0, GOLD);
   }
+
+}
+
+void playerInventoryDraw(){
+  inventoryDraw(player.inv, player.sMousePos);
 }
