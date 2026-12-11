@@ -10,6 +10,8 @@ float dt;
 
 float miningDamage = 0;
 
+SB_ParticleSystem ps;
+
 void playerInit() {
   player.rec = (Rectangle){2000, 500, 45, 100};
   player.vel = (Vector2){0, 0};
@@ -178,6 +180,15 @@ void playerInteraction(SB_Level *world){
 
     miningDamage += player.miningDamage * GetFrameTime();
 
+    SB_ParticleSystem_Spawn(
+      &ps,
+      (Vector2){player.mouseIndex.x * DRAW_TILE_SIZE, player.mouseIndex.y * DRAW_TILE_SIZE},
+      GetRandomValue(1, 3),
+      BLACK,
+      (Vector2){GetRandomValue(-3, 3), GetRandomValue(2, 5)},
+      GetRandomValue(3, 5)
+    );
+
     if(miningDamage >= 1){
       world->layer[DMG_LYR].data[player.mouseIndex.y][player.mouseIndex.x] += miningDamage;
       miningDamage = 0;
@@ -191,6 +202,7 @@ void playerUpdate(Collision col, Vector2 worldMouse, SB_Level *world, Vector2 sc
   dt = GetFrameTime();
   player.sMousePos = screenMouse;
   player.wMousePos = worldMouse;
+  SB_ParticleSystem_Update(&ps);
 
   playerInput();    // Gets player input
   velocityUpdate(); // Uses player input to updatye velocity
@@ -211,6 +223,8 @@ void playerDraw() {
   if(player.tileHoverRec.width > 0){
     DrawRectangleLinesEx(player.tileHoverRec, 1.0, GOLD);
   }
+  
+  SB_ParticleSystem_Draw(&ps);
 
 }
 
